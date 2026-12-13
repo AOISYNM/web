@@ -20,13 +20,14 @@ const GITHUB_PROFILE = "https://github.com/AOISYNM";
 const PROJECTS: Project[] = [
   /* ── Starred ── */
   {
-    id: "project-one", starred: true, title: "Heart Disease Risk Predictor", category: "Machine Learning",
-    tagline: "Turning clinical health data into machine learning-powered risk estimates.",
-    description: "An interactive machine learning application that estimates heart disease risk using clinical parameters such as age, cholesterol, and other factors. Built with Logistic Regression and Streamlit to deliver real-time predictions.",
-    stack: ["Scikit-learn", "Streamlit", "Pandas", "NumPy"],
-    github: `${GITHUB_PROFILE}/Heart_Disease_Predictor`,
-    live: "https://punjan-heartdisease.streamlit.app/", image: heartImg, visual: "neural",
+    id: "project-one", starred: true, title: "Sentiment Analysis", category: "Deep Learning & NLP",
+    tagline: "Turning raw text into insight by detecting the sentiment behind the words.",
+    description: "A sentiment analysis web app that classifies text as positive, negative, or neutral using Python-based NLP techniques. Includes text preprocessing, model-driven prediction, and a deployed interface for testing your own input in real time.",
+    stack: ["GRU", "RNN", "HuggingFace", "FastApi", "Scikit-learn"],
+    github: "https://github.com/AOISYNM/sentiment-analysis",
+    live: "https://sentiment-analysis-pe9b.onrender.com/", visual: "neural",
   },
+ 
   {
     id: "project-two", starred: true, title: "House Price Prediction", category: "Data Science & Machine Learning",
     tagline: "Uncovering housing market patterns through data analysis and predictive modeling.",
@@ -52,15 +53,16 @@ const PROJECTS: Project[] = [
     github: "https://github.com/AOISYNM/Credit_Risk",
     live: "https://credit-risk-1-8tp8.onrender.com/", image: CreditImg, visual: "neural",
   },
-  /* ── Other projects ── */
-  {
-    id: "project-five", starred: false, title: "Sentiment Analysis", category: "Deep Learning & NLP",
-    tagline: "Turning raw text into insight by detecting the sentiment behind the words.",
-    description: "A sentiment analysis web app that classifies text as positive, negative, or neutral using Python-based NLP techniques. Includes text preprocessing, model-driven prediction, and a deployed interface for testing your own input in real time.",
-    stack: ["GRU", "RNN", "HuggingFace", "FastApi", "Scikit-learn"],
-    github: "https://github.com/AOISYNM/sentiment-analysis",
-    live: "https://sentiment-analysis-pe9b.onrender.com/", visual: "neural",
+  
+   {
+    id: "project-five", starred: false, title: "Heart Disease Risk Predictor", category: "Machine Learning",
+    tagline: "Turning clinical health data into machine learning-powered risk estimates.",
+    description: "An interactive machine learning application that estimates heart disease risk using clinical parameters such as age, cholesterol, and other factors. Built with Logistic Regression and Streamlit to deliver real-time predictions.",
+    stack: ["Scikit-learn", "Streamlit", "Pandas", "NumPy"],
+    github: `${GITHUB_PROFILE}/Heart_Disease_Predictor`,
+    live: "https://punjan-heartdisease.streamlit.app/", image: heartImg, visual: "neural",
   },
+  
   {
     id: "project-six", starred: false, title: "Movie Recommendation System", category: "Machine Learning & Recommendation Systems",
     tagline: "Discover your next favorite movie through your current Favourites.",

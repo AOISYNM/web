@@ -63,7 +63,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: "project-six", starred: false, title: "Movie Recommendation System", category: "Machine Learning & Recommendation Systems",
-    tagline: "Discover your next favorite movie through personalized recommendations.",
+    tagline: "Discover your next favorite movie through your current Favourites.",
     description: "A movie recommendation system that analyzes movie similarities, genres, and user preferences to suggest films tailored to individual interests. Implements content-based filtering and similarity-based recommendation techniques to explore personalized movie discovery.",
     stack: ["ML", "FastAPI", "NumPy", "Scikit-learn"],
     github: "https://github.com/AOISYNM/Movie-Recommendation.git",

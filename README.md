@@ -1,4 +1,4 @@
-# PUNJAN — portfolio
+# PUNJAN 
 
 A modern, minimal, and thoughtfully designed developer portfolio showcasing my projects, technical skills, and journey in software development, machine learning, and artificial intelligence.
 

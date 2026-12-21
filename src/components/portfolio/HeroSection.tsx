@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 const FONT_DISPLAY = "'Cinzel Decorative', 'Cinzel', serif";
 const FONT_BODY = "'Cinzel', serif";
 
-const TYPE_TEXT = "Training Intelligence that isn't mine";
+const TYPE_TEXT = "I turn curiosity into intelligence-powered innovations";
 
 /* ------------------------------------------------------------------ */
 /*  Motion presets                                                     */

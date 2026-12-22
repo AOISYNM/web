@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
+import { Download, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /* ------------------------------------------------------------------ */
@@ -9,6 +10,10 @@ const FONT_DISPLAY = "'Cinzel Decorative', 'Cinzel', serif";
 const FONT_BODY = "'Cinzel', serif";
 
 const TYPE_TEXT = "I turn curiosity into intelligence-powered innovations";
+
+/* Resume file lives in the project's /public folder */
+const RESUME_URL = "/resume.pdf";
+const RESUME_FILENAME = "Punjan_Pandey_CV.pdf";
 
 /* ------------------------------------------------------------------ */
 /*  Motion presets                                                     */
@@ -146,15 +151,16 @@ export default function HeroSection() {
               whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(255, 59, 22, 0.35)" }}
               whileTap={{ scale: 0.94 }}
             >
-              <Button
-                variant="outline"
-                size="lg"
+              <a
+                href={RESUME_URL}
+                download={RESUME_FILENAME}
                 style={{ fontFamily: FONT_BODY }}
-                className="h-auto w-full rounded-lg border-2 border-[#FF3B16]/70 bg-transparent px-10 py-5 text-sm font-bold uppercase tracking-wide text-[#FF3B16] transition-all hover:bg-[#FF3B16]/10 hover:text-[#FF3B16] sm:w-auto md:px-12 md:py-6 md:text-base"
-                onClick={() => scrollTo("#contact")}
+                className="inline-flex w-full items-center justify-center gap-3 rounded-lg border-2 border-[#FF3B16]/70 bg-transparent px-10 py-5 text-sm font-bold uppercase tracking-wide text-[#FF3B16] transition-all hover:bg-[#FF3B16]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3B16] sm:w-auto md:px-12 md:py-6 md:text-base"
               >
-                Get In Touch
-              </Button>
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                Resume
+                <Download className="h-4 w-4" aria-hidden="true" />
+              </a>
             </motion.div>
           </motion.div>
 

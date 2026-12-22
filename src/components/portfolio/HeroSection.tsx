@@ -12,7 +12,7 @@ const FONT_BODY = "'Cinzel', serif";
 const TYPE_TEXT = "I turn curiosity into intelligence-powered innovations";
 
 /* Resume file lives in the project's /public folder */
-const RESUME_URL = "/resume.pdf";
+const RESUME_URL = "/Punjan_Pandey_CV.pdf";
 const RESUME_FILENAME = "Punjan_Pandey_CV.pdf";
 
 /* ------------------------------------------------------------------ */

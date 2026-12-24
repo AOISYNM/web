@@ -229,7 +229,7 @@ function ProjectVisual({ project, animate = false }: { project: Project; animate
 function VisualLink({ project, animate = false }: { project: Project; animate?: boolean }) {
   return (
     <a href={project.live ?? project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} ${project.live ? "live demo" : "on GitHub"} (opens in a new tab)`} className="group/shot relative block h-full w-full focus-visible:outline-none after:pointer-events-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[#FF3B16]">
-      <div className="h-full w-full transition-transform duration-500 group-hover/shot:scale-105 motion-reduce:transform-none">
+      <div className="h-full w-full transition-transform duration-500 group-hover/shot:scale-105 motion-safe:group-hover/card:scale-110 motion-reduce:transform-none">
         <ProjectVisual project={project} animate={animate} />
       </div>
     </a>
@@ -275,7 +275,7 @@ function ProjectLinks({ project, compact = false }: { project: Project; compact?
   return (
     <div className={layout}>
       {links.map(({ href, Icon, text, label, skin }) => href && (
-        <motion.a key={text} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={BUTTON_SPRING} style={bodyFont} className={`${base} ${skin}`}>
+        <motion.a key={text} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.96 }} transition={BUTTON_SPRING} style={bodyFont} className={`${base} ${skin}`}>
           <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
           {text}
           <ArrowUpRight aria-hidden="true" className={arrow} />
@@ -286,22 +286,25 @@ function ProjectLinks({ project, compact = false }: { project: Project; compact?
   );
 }
 
+const CARD_SPRING = { type: "spring", stiffness: 260, damping: 17 } as const;
+
 /* ── Starred showcase: two cards per row ── */
 function Showcase({ projects }: { projects: Project[] }) {
   const reduce = useReducedMotion();
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
       {projects.map((project, i) => (
-        <motion.article key={project.id} initial={{ opacity: 0, y: reduce ? 0 : 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.9, ease: EASE }} className="flex min-w-0 flex-col rounded-2xl border border-[#D5220F] bg-[#0D0D0D] p-4 sm:p-5">
+        <motion.div key={project.id} initial={{ opacity: 0, y: reduce ? 0 : 90, scale: reduce ? 1 : 0.88 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 1.5, ease: EASE, delay: (i % 2) * 0.25 }} className="flex min-w-0 hover:z-10">
+        <motion.article whileHover={reduce ? undefined : { y: -12, scale: 1.035 }} transition={CARD_SPRING} className="group/card relative flex w-full min-w-0 flex-col rounded-2xl border border-[#D5220F] bg-[#0D0D0D] p-4 transition-[border-color,box-shadow] duration-500 hover:border-[#FF3B16] hover:shadow-[0_20px_60px_-10px_rgba(255,59,22,0.45)] sm:p-5">
           <div className="aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#050505]">
             <VisualLink project={project} animate />
           </div>
           <div className="relative mt-4 flex flex-1 flex-col gap-3">
-            <span aria-hidden="true" className="pointer-events-none absolute -top-2 right-0 select-none font-black leading-none" style={{ ...displayFont, fontSize: "clamp(4.5rem, 8vw, 6.5rem)", color: "transparent", WebkitTextStroke: "1px rgba(232,229,224,0.1)" }}>
+            <span aria-hidden="true" className="pointer-events-none absolute -top-2 right-0 select-none font-black leading-none transition-transform duration-500 motion-safe:group-hover/card:-translate-y-3 motion-safe:group-hover/card:scale-110" style={{ ...displayFont, fontSize: "clamp(4.5rem, 8vw, 6.5rem)", color: "transparent", WebkitTextStroke: "1px rgba(232,229,224,0.1)" }}>
               {pad(i + 1)}
             </span>
             <p style={bodyFont} className="relative text-xs font-semibold uppercase tracking-[0.18em] text-[#9A9692]">{project.category}</p>
-            <h3 style={displayFont} className="relative -mx-[0.1em] bg-gradient-to-b from-[#FF3B16] to-[#D5220F] bg-clip-text px-[0.1em] pb-[0.1em] text-xl font-bold leading-[1.2] tracking-[0.02em] text-transparent sm:text-2xl">{project.title}</h3>
+            <h3 style={displayFont} className="relative -mx-[0.1em] bg-gradient-to-b from-[#FF3B16] to-[#D5220F] bg-clip-text px-[0.1em] pb-[0.1em] text-xl font-bold leading-[1.2] tracking-[0.02em] text-transparent transition-transform duration-300 motion-safe:group-hover/card:translate-x-1.5 sm:text-2xl">{project.title}</h3>
             <p style={bodyFont} className="relative text-sm leading-relaxed tracking-[0.02em] text-[#E8E5E0]">{project.tagline}</p>
             {project.metric && <p style={bodyFont} className="relative text-sm font-bold tracking-[0.08em] text-[#FF3B16]">{project.metric}</p>}
             <TechBadges stack={project.stack} small />
@@ -310,6 +313,7 @@ function Showcase({ projects }: { projects: Project[] }) {
             </div>
           </div>
         </motion.article>
+        </motion.div>
       ))}
     </div>
   );
@@ -318,9 +322,9 @@ function Showcase({ projects }: { projects: Project[] }) {
 /* ── Other projects: compact index ── */
 function OtherRow({ project, number, variants }: { project: Project; number: number; variants: Variants }) {
   return (
-    <motion.li variants={variants} className="group relative border-b border-[#E8E5E0]/10 transition-colors duration-300 hover:bg-[#0D0D0D]">
+    <motion.li variants={variants} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }} className="group relative border-b border-[#E8E5E0]/10 transition-colors duration-300 hover:bg-[#0D0D0D]">
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[2px] origin-top scale-y-0 bg-gradient-to-b from-[#FF3B16] to-[#D5220F] transition-transform duration-300 group-hover:scale-y-100" />
-      <div className="grid gap-5 px-3 py-6 sm:px-5 md:grid-cols-[3.5rem_9rem_minmax(0,1fr)] md:gap-x-6 md:py-7 lg:grid-cols-[3.5rem_10rem_minmax(0,1fr)_auto] lg:items-center">
+      <div className="grid gap-5 transition-transform duration-500 motion-safe:group-hover:scale-[1.02] px-3 py-6 sm:px-5 md:grid-cols-[3.5rem_9rem_minmax(0,1fr)] md:gap-x-6 md:py-7 lg:grid-cols-[3.5rem_10rem_minmax(0,1fr)_auto] lg:items-center">
         <p style={displayFont} className="hidden text-2xl font-black tracking-[0.04em] text-[#9A9692] transition-colors duration-300 group-hover:text-[#FF3B16] md:block">{pad(number)}</p>
         <div className="w-full max-w-[16rem] md:max-w-none">
           <div className="aspect-[16/9] overflow-hidden rounded-sm border border-[#E8E5E0]/10 bg-[#050505] md:aspect-[4/3]">
@@ -348,8 +352,8 @@ export default function Projects() {
   const reduce = useReducedMotion();
   const container: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } };
   const fadeUp: Variants = {
-    hidden: { opacity: 0, y: reduce ? 0 : 40 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
+    hidden: { opacity: 0, y: reduce ? 0 : 70, scale: reduce ? 1 : 0.94 },
+    show: { opacity: 1, y: 0, scale: 1, transition: { duration: 1.4, ease: EASE } },
   };
 
   return (
@@ -376,11 +380,11 @@ export default function Projects() {
                 <span className="bg-gradient-to-b from-[#FF3B16] to-[#D5220F] bg-clip-text px-[0.1em] text-transparent">Projects</span>
               </motion.h3>
             </motion.div>
-            <motion.ol variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }} className="border-t border-[#E8E5E0]/10">
+            <ol className="border-t border-[#E8E5E0]/10">
               {others.map((project, i) => (
                 <OtherRow key={project.id} project={project} number={i + 1} variants={fadeUp} />
               ))}
-            </motion.ol>
+            </ol>
           </div>
         )}
       </div>

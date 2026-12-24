@@ -7,8 +7,9 @@ import houseImg from "@/assets/HPP.png";
 import unitedImg from "@/assets/united.png";
 import naturalImg from "@/assets/NLP.png";
 import rnnImg from "@/assets/RNN.png";
-import CreditImg from "@/assets/Credit.png";
+import CreditImg from "@/assets/CreditRisk.svg";
 import signImg from "@/assets/SignLanguage.svg";
+import sentimentImg from "@/assets/Sentiment.svg";
 
 type Visual = "neural" | "terminal" | "chart";
 type Project = {
@@ -35,7 +36,7 @@ const PROJECTS: Project[] = [
     description: "A sentiment analysis web app that classifies text as positive, negative, or neutral using Python-based NLP techniques. Includes text preprocessing, model-driven prediction, and a deployed interface for testing your own input in real time.",
     stack: ["GRU", "RNN", "HuggingFace", "FastApi", "Scikit-learn"],
     github: "https://github.com/AOISYNM/sentiment-analysis",
-    live: "https://sentiment-analysis-pe9b.onrender.com/", visual: "neural",
+    live: "https://sentiment-analysis-pe9b.onrender.com/",image:sentimentImg, visual: "neural",
   },
  
   {

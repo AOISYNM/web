@@ -8,6 +8,7 @@ import unitedImg from "@/assets/united.png";
 import naturalImg from "@/assets/NLP.png";
 import rnnImg from "@/assets/RNN.png";
 import CreditImg from "@/assets/Credit.png";
+import signImg from "@/assets/SignLanguage.svg";
 
 type Visual = "neural" | "terminal" | "chart";
 type Project = {
@@ -26,7 +27,7 @@ const PROJECTS: Project[] = [
     description: "A real-time web app that recognizes 250 isolated American Sign Language (ASL) signs from webcam input. MediaPipe extracts hand, face, and body landmarks in the browser, and a PyTorch Bidirectional GRU with Attention, served by FastAPI over WebSockets, classifies each completed gesture.",
     stack: ["PyTorch", "BiGRU", "MediaPipe", "FastAPI", "React"],
     github: "https://github.com/AOISYNM/real-time-sign-language-recognition",
-    live: "https://sign-recognition-ycvr.onrender.com/", visual: "neural",
+    live: "https://sign-recognition-ycvr.onrender.com/", image: signImg, visual: "neural",
   },
   {
     id: "project-one", starred: true, title: "Sentiment Analysis", category: "Deep Learning & NLP",

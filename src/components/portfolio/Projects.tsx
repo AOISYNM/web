@@ -20,6 +20,15 @@ const GITHUB_PROFILE = "https://github.com/AOISYNM";
 const PROJECTS: Project[] = [
   /* ── Starred ── */
   {
+    id: "project-sign-language", starred: true, title: "Sign Language Recognition", category: "Deep Learning & Computer Vision",
+    tagline: "Recognizing American Sign Language signs from your webcam in real time.",
+    // metric: "66.92% top-5 accuracy across 250 signs", // from your README; remove the leading // to show it
+    description: "A real-time web app that recognizes 250 isolated American Sign Language (ASL) signs from webcam input. MediaPipe extracts hand, face, and body landmarks in the browser, and a PyTorch Bidirectional GRU with Attention, served by FastAPI over WebSockets, classifies each completed gesture.",
+    stack: ["PyTorch", "BiGRU", "MediaPipe", "FastAPI", "React"],
+    github: "https://github.com/AOISYNM/real-time-sign-language-recognition",
+    live: "https://sign-recognition-ycvr.onrender.com/", visual: "neural",
+  },
+  {
     id: "project-one", starred: true, title: "Sentiment Analysis", category: "Deep Learning & NLP",
     tagline: "Turning raw text into insight by detecting the sentiment behind the words.",
     description: "A sentiment analysis web app that classifies text as positive, negative, or neutral using Python-based NLP techniques. Includes text preprocessing, model-driven prediction, and a deployed interface for testing your own input in real time.",

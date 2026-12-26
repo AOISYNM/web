@@ -10,6 +10,7 @@ import rnnImg from "@/assets/RNN.png";
 import CreditImg from "@/assets/CreditRisk.svg";
 import signImg from "@/assets/SignLanguage.svg";
 import sentimentImg from "@/assets/Sentiment.svg";
+import movieImg from "@/assets/MovieRecommendation.svg";
 
 type Visual = "neural" | "terminal" | "chart";
 type Project = {
@@ -80,7 +81,7 @@ const PROJECTS: Project[] = [
     description: "A movie recommendation system that analyzes movie similarities, genres, and user preferences to suggest films tailored to individual interests. Implements content-based filtering and similarity-based recommendation techniques to explore personalized movie discovery.",
     stack: ["ML", "FastAPI", "NumPy", "Scikit-learn"],
     github: "https://github.com/AOISYNM/Movie-Recommendation.git",
-    live: "https://movie-recommendation-6hhj.onrender.com", visual: "terminal",
+    live: "https://movie-recommendation-6hhj.onrender.com",image:movieImg, visual: "terminal",
   },
   {
     id: "project-seven", starred: false, title: "Natural Language Processing", category: "Data Science & NLP",

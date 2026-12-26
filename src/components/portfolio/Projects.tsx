@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { ArrowUpRight, Github, Globe } from "lucide-react";
-import heartImg from "@/assets/HeartSTR.png";
+import heartImg from "@/assets/HeartDisease.svg";
 import houseImg from "@/assets/HPP.png";
 import unitedImg from "@/assets/united.png";
 import naturalImg from "@/assets/NLP.png";

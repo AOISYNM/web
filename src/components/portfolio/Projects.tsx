@@ -18,8 +18,6 @@ type Project = {
   description: string; stack: string[]; github: string; live?: string; image?: string; visual: Visual; metric?: string;
 };
 
-const GITHUB_PROFILE = "https://github.com/AOISYNM";
-
 const PROJECTS: Project[] = [
   /* ── Starred ── */
   {
@@ -35,11 +33,11 @@ const PROJECTS: Project[] = [
     id: "project-one", starred: true, title: "Sentiment Analysis", category: "Deep Learning & NLP",
     tagline: "Turning raw text into insight by detecting the sentiment behind the words.",
     description: "A sentiment analysis web app that classifies text as positive, negative, or neutral using Python-based NLP techniques. Includes text preprocessing, model-driven prediction, and a deployed interface for testing your own input in real time.",
-    stack: ["GRU", "RNN", "HuggingFace", "FastApi", "Scikit-learn"],
+    stack: ["GRU", "RNN", "HuggingFace", "FastAPI", "Scikit-learn"],
     github: "https://github.com/AOISYNM/sentiment-analysis",
     live: "https://sentiment-analysis-pe9b.onrender.com/",image:sentimentImg, visual: "neural",
   },
- 
+  
   {
     id: "project-two", starred: true, title: "House Price Prediction", category: "Data Science & Machine Learning",
     tagline: "Uncovering housing market patterns through data analysis and predictive modeling.",
@@ -71,7 +69,7 @@ const PROJECTS: Project[] = [
     tagline: "Turning clinical health data into machine learning-powered risk estimates.",
     description: "An interactive machine learning application that estimates heart disease risk using clinical parameters such as age, cholesterol, and other factors. Built with Logistic Regression and Streamlit to deliver real-time predictions.",
     stack: ["Scikit-learn", "Streamlit", "Pandas", "NumPy"],
-    github: `${GITHUB_PROFILE}/Heart_Disease_Predictor`,
+    github: "https://github.com/AOISYNM/Heart_Disease_Predictor",
     live: "https://punjan-heartdisease.streamlit.app/", image: heartImg, visual: "neural",
   },
   
@@ -84,17 +82,19 @@ const PROJECTS: Project[] = [
     live: "https://movie-recommendation-6hhj.onrender.com",image:movieImg, visual: "terminal",
   },
   {
-    id: "project-seven", starred: false, title: "Natural Language Processing", category: "Data Science & NLP",
-    tagline: "Exploring how machines process, interpret, and learn from human language.",
+    id: "project-seven", starred: false, title: "Emotion Classifier (NLP)", category: "Data Science & NLP",
+    tagline: "Predicts the emotion behind a piece of text.",
+    metric: "86.16% test accuracy · Logistic Regression + TF-IDF",
     description: "An NLP project exploring how text data can be processed and analyzed to extract meaningful insights. Includes text preprocessing and emotion classification using Python-based NLP techniques.",
     stack: ["Pandas", "NumPy", "NLTK", "Scikit-learn"],
     github: "https://github.com/AOISYNM/DA_Practice/tree/main/NLP",
     live: "https://aoisynm-emotion-classifier.streamlit.app/", image: naturalImg, visual: "chart",
   },
   {
-    id: "project-eight", starred: false, title: "Recurrent Neural Networks", category: "Deep Learning",
-    tagline: "Learning sequential patterns with recurrent neural networks.",
-    description: "A hands-on deep learning project exploring how Recurrent Neural Networks process sequential data and learn patterns over time. Focuses on understanding sequence modeling and the fundamentals of recurrent architectures using Python.",
+    id: "project-eight", starred: false, title: "Next-Word Text Predictor (RNN)", category: "Deep Learning",
+    tagline: "Predicts the words most likely to come next in whatever you type.",
+    metric: "85,271 training sequences · 8,978-word vocabulary",
+    description: "An interactive next-word prediction app built with TensorFlow and Keras. An LSTM trained on 85,271 sequences from 3,038 quotes predicts the words most likely to follow your text, with confidence scores and an adjustable creativity setting.",
     stack: ["NumPy", "Pandas", "TensorFlow", "Keras"],
     github: "https://github.com/AOISYNM/DA_Practice/tree/main/RNN",
     live: "https://aoisynm-next-text-predictor.streamlit.app/", image: rnnImg, visual: "neural",
@@ -272,8 +272,8 @@ function ProjectLinks({ project, compact = false }: { project: Project; compact?
     : "grid w-full grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4";
   const arrow = "h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5";
   const links = [
-    { href: project.github, Icon: Github, text: "Explore Project", label: `Explore ${project.title} on GitHub (opens in a new tab)`, skin: "border-[#D5220F] bg-[#A30D0D] text-white hover:bg-[#D5220F]" },
-    { href: project.live, Icon: Globe, text: "Project Demo", label: `View ${project.title} live (opens in a new tab)`, skin: "border-[#E8E5E0]/40 bg-transparent text-[#E8E5E0] hover:border-[#E8E5E0]/70 hover:bg-[#E8E5E0]/10" },
+    { href: project.live, Icon: Globe, text: "Project Demo", label: `View ${project.title} live (opens in a new tab)`, skin: "border-[#D5220F] bg-[#A30D0D] text-white hover:bg-[#D5220F]" },
+    { href: project.github, Icon: Github, text: "Source Code", label: `View ${project.title} source code on GitHub (opens in a new tab)`, skin: "border-[#E8E5E0]/40 bg-transparent text-[#E8E5E0] hover:border-[#E8E5E0]/70 hover:bg-[#E8E5E0]/10" },
   ];
   return (
     <div className={layout}>
@@ -338,6 +338,9 @@ function OtherRow({ project, number, variants }: { project: Project; number: num
           <p style={displayFont} className="mb-2 text-lg font-black tracking-[0.04em] text-[#FF3B16] md:hidden">{pad(number)}</p>
           <h4 style={displayFont} className="text-xl font-bold tracking-[0.02em] text-[#E8E5E0] transition-colors duration-300 group-hover:text-[#FF3B16] sm:text-2xl">{project.title}</h4>
           <p style={bodyFont} className="mt-2 text-sm leading-relaxed tracking-[0.02em] text-[#9A9692]">{project.tagline}</p>
+          {project.metric && (
+            <p style={bodyFont} className="mt-2 text-sm font-bold tracking-[0.08em] text-[#FF3B16]">{project.metric}</p>
+          )}
           <div className="mt-3">
             <TechBadges stack={project.stack} small />
           </div>

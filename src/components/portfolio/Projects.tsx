@@ -48,7 +48,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: "project-three", starred: true, title: "United Travels and Tours", category: "Web Development",
-    tagline: "A real-world digital experience built for United Travels and Tours.",
+    tagline: "A real-world digital experience built for United Travels and Tours (As an Intern).",
     description: "Worked on  a travel website for United Travels and Tours to showcase destinations and travel services through a professional, user-friendly experience. Built with Next.js, TypeScript, and Tailwind CSS to deliver a responsive interface for real-world business needs.",
     stack: ["Next.js", "Tailwind CSS", "Prisma", "TypeScript"],
     github: "https://github.com/Ghost9841/united-travel-tour",

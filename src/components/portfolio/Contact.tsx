@@ -62,8 +62,8 @@ const socials = [
   },
   {
     label: "Instagram",
-    handle: "@punjan___pandey",
-    href: "https://www.instagram.com/punjan___pandey/",
+    handle: "@punjan.ai",
+    href: "https://www.instagram.com/punjan.ai/",
     icon: Instagram,
   },
 ];
